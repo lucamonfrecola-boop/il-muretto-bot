@@ -671,7 +671,7 @@ async def shop_eternal_cb(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
     context.user_data["awaiting_eternal_text"] = True
     await q.edit_message_text(
         "💬 Frase eterna.\nScrivila qui sotto.\n"
-        "Presa. Questa resta: prima o poi la useremo.",
+        "Lasciati andare.",
         reply_markup=back_menu_kb()
     )
 
@@ -698,7 +698,7 @@ async def eternal_text_msg(update: Update, context: ContextTypes.DEFAULT_TYPE) -
 
     mark_handled(context, update.message.message_id)
 
-    await update.message.reply_text("✅ Presa. Questa resta.")
+    await update.message.reply_text("✅ Presa. Il Barista la leggerà con attenzione.")
     await show_menu(update, context, text="Prego. C’è posto.")
 
 async def shop_round_cb(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -842,3 +842,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
