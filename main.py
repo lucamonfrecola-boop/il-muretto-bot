@@ -698,7 +698,7 @@ async def eternal_text_msg(update: Update, context: ContextTypes.DEFAULT_TYPE) -
 
     mark_handled(context, update.message.message_id)
 
-    await update.message.reply_text("✅ Presa. Il Barista la leggerà con attenzione.")
+    await update.message.reply_text("✅ Presa. Il Barista la legge piano. Alza lo sguardo, prende un Whisky e te lo porge senza fare domande. Questa resta tra voi.")
     await show_menu(update, context, text="Prego. C’è posto.")
 
 async def shop_round_cb(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -842,4 +842,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
 
