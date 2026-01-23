@@ -25,6 +25,32 @@ from telegram.ext import PicklePersistence
 
 
 # =========================
+# STATISTICHE
+# =========================
+async def stats_cmd(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    if update.effective_user.id != ADMIN_ID:
+        return
+
+    users = 0
+    try:
+        users = len(await context.application.persistence.get_user_data())
+    except Exception:
+        pass
+
+    geo_notes = len(context.application.bot_data.get("geo_notes", []))
+    eternal = len(context.application.bot_data.get("eternal_phrases", []))
+
+    text = (
+        "📊 *Stato del Muretto*\n\n"
+        f"👤 Utenti: {users}\n"
+        f"📍 Tracce GEO: {geo_notes}\n"
+        f"💬 Frasi eterne: {eternal}\n"
+    )
+
+    await update.message.reply_text(text, parse_mode=ParseMode.MARKDOWN)
+
+
+# =========================
 # CONFIG
 # =========================
 BOT_TOKEN = os.getenv("BOT_TOKEN", "").strip()
@@ -801,6 +827,7 @@ def main() -> None:
     app = Application.builder().token(BOT_TOKEN).persistence(persistence).build()
 
     app.add_handler(CommandHandler("start", start_cmd))
+    app.add_handler(CommandHandler("stats", stats_cmd))
 
     app.add_handler(CallbackQueryHandler(back_menu_cb, pattern="^BACK_MENU$"))
     app.add_handler(CallbackQueryHandler(info_cb, pattern="^INFO$"))
@@ -842,5 +869,6 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
 
 
