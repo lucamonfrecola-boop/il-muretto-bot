@@ -182,12 +182,12 @@ QUIZ_QUESTIONS = [
     },
     {
         "q": "Se una tipa ti fissa quando il bar sta chiudendo:",
-        "a": ["E' ubriaca", "Sta aspettando che ritiri la giacca per chiudere il guardaroba", "Ehi, hai pur sempre il tuo fascino"],
+        "a": ["E' ubriaca", "Sta aspettando che ritiri la giacca al guardaroba", "Ehi, hai pur sempre il tuo fascino"],
         "c": 1
     },
     {
         "q": "Una tizia che non vedi da anni, si avvicina a te con un bimbo che tiene per mano:",
-        "a": ["Non desideravi altro, ora puoi giocare finalmente alla Play in compagnia", "Fuggi via dal retro fingendo di andar in bagno", "Inizi a tremare"],
+        "a": ["Non desideravi altro, ora puoi giocare in compagnia", "Fuggi via dal retro fingendo di andar in bagno", "Inizi a tremare"],
         "c": 0
     },
 ]
@@ -884,6 +884,7 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
 
 
 
