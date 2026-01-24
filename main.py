@@ -479,7 +479,7 @@ async def perle_daily_tick(context: ContextTypes.DEFAULT_TYPE):
             if last_day == today_key():
                 continue
 
-            if random.random() < 0.55:
+            if random.random() < 0.03:
                 continue
 
             msg = random.choice(PERLE_LIST)
@@ -869,6 +869,7 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
 
 
 
