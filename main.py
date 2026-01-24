@@ -153,13 +153,13 @@ PERLE_ON_TEXT = (
 
 PERLE_LIST = [
     "Se stasera ti senti fuori posto, forse è perché stai crescendo.",
-    "Non è che manca tempo. È che lo regali a cose che non ti piacciono.",
+    "Non è che manca tempo. È che lo regali a cose che non ti interessano.",
     "Ogni tanto sparisci: non per fare il misterioso, per respirare.",
     "La gente parla troppo. Tu ascolta: è lì che si capisce tutto.",
     "Quando non sai che fare, fai una cosa piccola ma vera.",
     "Le scuse sono comode. La verità è utile.",
     "Se ti pesa, non è sempre colpa tua. Ma è sempre affar tuo.",
-    "Il silenzio non è vuoto: è pieno di cose che non vuoi ammettere.",
+    "Il silenzio non è vuoto: è pieno di cose, devi solo ascoltarle.",
     "Non cercare conferme. Cerca pace.",
     "Le notti migliori non finiscono bene: finiscono e basta.",
 ]
@@ -174,6 +174,21 @@ QUIZ_QUESTIONS = [
         "q": "Il vero superpotere da bar è:",
         "a": ["Bere senza pagare", "Ascoltare senza giudicare", "Avere sempre ragione"],
         "c": 1
+    },
+    {
+        "q": "Al bar, la frase che cambia la serata è:",
+        "a": ["Solo una", "Restiamo ancora cinque minuti", "Offro io"],
+        "c": 2
+    },
+    {
+        "q": "Se una tipa ti fissa quando il bar sta chiudendo:",
+        "a": ["E' ubriaca", "Sta aspettando che ritiri la giacca per chiudere il guardaroba", "Ehi, hai pur sempre il tuo fascino"],
+        "c": 1
+    },
+    {
+        "q": "Una tizia che non vedi da anni, si avvicina a te con un bimbo che tiene per mano:",
+        "a": ["Non desideravi altro, ora puoi giocare finalmente alla Play in compagnia", "Fuggi via dal retro fingendo di andar in bagno", "Inizi a tremare"],
+        "c": 0
     },
 ]
 
@@ -479,7 +494,7 @@ async def perle_daily_tick(context: ContextTypes.DEFAULT_TYPE):
             if last_day == today_key():
                 continue
 
-            if random.random() < 0.03:
+            if random.random() < 0.02:
                 continue
 
             msg = random.choice(PERLE_LIST)
@@ -861,7 +876,7 @@ def main() -> None:
 
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, fallback_text), group=99)
 
-    app.job_queue.run_repeating(perle_daily_tick, interval=3600, first=30)
+    app.job_queue.run_repeating(perle_daily_tick, interval=90000, first=300)
 
     logger.info("🧱 Il Muretto avviato.")
     app.run_polling()
@@ -869,6 +884,7 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
 
 
 
